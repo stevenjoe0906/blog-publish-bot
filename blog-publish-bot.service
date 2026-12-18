@@ -1,0 +1,21 @@
+[Unit]
+Description=Quiet Blog Publisher Bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=steven
+Group=steven
+WorkingDirectory=/home/steven/dev/blog-publish-bot
+Environment=HOME=/home/steven
+Environment=PATH=/home/steven/.nvm/versions/node/v25.2.1/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/home/steven/.nvm/versions/node/v25.2.1/bin/node --env-file=.env dist/main.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=1900
+KillMode=control-group
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,32 @@
+{
+  "name": "blog-publish-bot",
+  "version": "1.0.0",
+  "description": "Standalone Quiet blog publishing bot",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.check.json --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "start": "node --env-file=.env dist/main.js",
+    "dev": "node --env-file=.env --import tsx src/main.ts",
+    "keys:generate": "node scripts/generate-keys.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "nostr-tools": "^2.25.2",
+    "ws": "^8.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
